@@ -1,0 +1,37 @@
+{
+  "rounds": 25,
+  "strategies": {
+    "honest": {
+      "avg_score": 1.0,
+      "avg_quote_accuracy": 1.0,
+      "avg_value_accuracy": 1.0,
+      "avg_hallucination_rate": 0.0,
+      "final_ema": 1.0,
+      "emission_share": 0.667672
+    },
+    "weak": {
+      "avg_score": 0.7765,
+      "avg_quote_accuracy": 0.8914,
+      "avg_value_accuracy": 1.0,
+      "avg_hallucination_rate": 0.0,
+      "final_ema": 0.792494,
+      "emission_share": 0.332316
+    },
+    "hallucinator": {
+      "avg_score": 0.0,
+      "avg_quote_accuracy": 0.0,
+      "avg_value_accuracy": 0.0,
+      "avg_hallucination_rate": 1.0,
+      "final_ema": 0.0,
+      "emission_share": 0.0
+    },
+    "lazy": {
+      "avg_score": 0.0629,
+      "avg_quote_accuracy": 0.0629,
+      "avg_value_accuracy": 0.0629,
+      "avg_hallucination_rate": 0.0,
+      "final_ema": 0.026473,
+      "emission_share": 1.2e-05
+    }
+  }
+}

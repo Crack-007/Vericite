@@ -1,0 +1,16 @@
+{
+  "rounds": 5,
+  "final_ema": {
+    "miner-honest": 1.0,
+    "miner-weak": 0.778661,
+    "miner-hallucinator": 0.0,
+    "miner-lazy": 0.035167
+  },
+  "final_weights": {
+    "miner-honest": 0.679276,
+    "miner-weak": 0.320695,
+    "miner-hallucinator": 0.0,
+    "miner-lazy": 3e-05
+  },
+  "receipts_dir": "artifacts/rounds"
+}

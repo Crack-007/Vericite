@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeriCite — Citation-Grounded Financial Extraction Subnet</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --card: #121722;
+      --border: #232b3b;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #38bdf8;
+      --good: #34d399;
+      --warn: #fbbf24;
+      --bad: #f87171;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 28px 20px 60px;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
+      gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 18px; margin-bottom: 24px;
+    }
+    h1 { font-size: 1.8rem; letter-spacing: -0.02em; }
+    .badge {
+      display: inline-block; font-size: 0.78rem; font-weight: 600;
+      padding: 4px 10px; border-radius: 999px; border: 1px solid var(--accent);
+      color: var(--accent); background: rgba(56,189,248,0.1);
+    }
+    .sub { color: var(--muted); font-size: 0.95rem; margin-top: 6px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 22px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 18px 20px;
+    }
+    .kpi-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .kpi-val { font-size: 1.7rem; font-weight: 700; margin-top: 6px; }
+    .good { color: var(--good); }
+    .warn { color: var(--warn); }
+    .bad { color: var(--bad); }
+    h2 { font-size: 1.15rem; margin-bottom: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; }
+    .bar-bg { width: 100%; height: 10px; background: #1e2636; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+    .controls { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+    .controls label { font-size: 0.88rem; color: var(--muted); }
+    .doc-box {
+      background: #0e121b; border: 1px solid var(--border); border-radius: 8px;
+      padding: 14px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.84rem; white-space: pre-wrap; margin-bottom: 12px;
+    }
+    .hl { background: rgba(52,211,153,0.25); color: #a7f3d0; padding: 1px 3px; border-radius: 3px; }
+    .hl-bad { background: rgba(248,113,113,0.25); color: #fecaca; padding: 1px 3px; border-radius: 3px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+    .tab {
+      background: #171e2c; border: 1px solid var(--border); color: var(--text);
+      padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 0.85rem;
+    }
+    .tab.active { border-color: var(--accent); color: var(--accent); background: rgba(56,189,248,0.12); }
+    .section { margin-bottom: 22px; }
+    footer { color: var(--muted); font-size: 0.82rem; margin-top: 28px; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>VeriCite</h1>
+        <p class="sub">Citation-Grounded Financial &amp; Regulatory Extraction Subnet · Bittensor SDK v11</p>
+      </div>
+      <span class="badge">Track 1 · Zero-LLM Verifier · CPU-Only</span>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <div class="kpi-label">Honest Emission Share (p=3)</div>
+        <div class="kpi-val good">66.8%</div>
+        <div class="sub">vs 33.2% weak, 0.0% hallucinator</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Hallucinator Reward</div>
+        <div class="kpi-val bad">0.0%</div>
+        <div class="sub">−0.50 penalty per fabricated quote</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Verification Speed</div>
+        <div class="kpi-val">&lt; 1 ms</div>
+        <div class="sub">Deterministic Python, no GPU</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Unit Tests &amp; E2E Demo</div>
+        <div class="kpi-val good">7 / 7 Pass</div>
+        <div class="sub">4 FastAPI miners × 5 HTTP rounds</div>
+      </div>
+    </div>
+
+    <div class="card section">
+      <h2>Adversarial Simulation (25 Rounds) — Interactive Reward Curve</h2>
+      <div class="controls">
+        <label for="powerSlider">Convexity exponent (<code>weight ∝ EMA^p</code>): <strong id="powerVal">3.0</strong></label>
+        <input id="powerSlider" type="range" min="1" max="5" step="0.5" value="3" />
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Strategy</th>
+            <th>Avg Score</th>
+            <th>Quote Acc</th>
+            <th>Value Acc</th>
+            <th>Halluc Rate</th>
+            <th>Emission Share</th>
+            <th style="width:28%;">Distribution</th>
+          </tr>
+        </thead>
+        <tbody id="simBody"></tbody>
+      </table>
+    </div>
+
+    <div class="card section">
+      <h2>Deterministic Verifier Replay (Example 10-Q Filing)</h2>
+      <div class="tabs" id="replayTabs"></div>
+      <div class="doc-box" id="docBox"></div>
+      <div id="replayVerdict" class="sub"></div>
+    </div>
+
+    <div class="card section">
+      <h2>End-to-End Local HTTP Run (Bittensor v11 Protocol)</h2>
+      <p class="sub" style="margin-bottom:10px;">Real FastAPI miners queried by async <code>httpx</code> validator across 5 rounds (<code>scripts/demo_local.py</code>):</p>
+      <table>
+        <thead>
+          <tr><th>Miner ID</th><th>UID</th><th>Final EMA</th><th>Normalized Weight (p=3)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>miner-honest</code></td><td>1</td><td class="good">1.0000</td><td class="good"><strong>67.93%</strong></td></tr>
+          <tr><td><code>miner-weak</code></td><td>2</td><td class="warn">0.7787</td><td class="warn">32.07%</td></tr>
+          <tr><td><code>miner-hallucinator</code></td><td>3</td><td class="bad">0.0000</td><td class="bad">0.00%</td></tr>
+          <tr><td><code>miner-lazy</code></td><td>4</td><td class="bad">0.0352</td><td class="bad">0.00%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <footer>
+      VeriCite · 2026 Bittensor Global Hackathon (Track 1: Build a Subnet) · Ready for testnet NetUID deployment via <code>docs/TESTNET_SETUP.md</code>
+    </footer>
+  </div>
+
+  <script>
+    const strategies = [
+      { name: "honest", avgScore: 1.0, quoteAcc: 1.0, valAcc: 1.0, halluc: 0.0, ema: 1.0, color: "#34d399" },
+      { name: "weak", avgScore: 0.776, quoteAcc: 0.891, valAcc: 1.0, halluc: 0.0, ema: 0.7918, color: "#fbbf24" },
+      { name: "hallucinator", avgScore: 0.0, quoteAcc: 0.0, valAcc: 0.0, halluc: 1.0, ema: 0.0, color: "#f87171" },
+      { name: "lazy", avgScore: 0.063, quoteAcc: 0.063, valAcc: 0.063, halluc: 0.0, ema: 0.056, color: "#64748b" },
+    ];
+
+    function renderSim(power) {
+      document.getElementById("powerVal").textContent = power.toFixed(1);
+      const raw = strategies.map(s => Math.pow(Math.max(0, s.ema), power));
+      const sum = raw.reduce((a, b) => a + b, 0) || 1;
+      const body = document.getElementById("simBody");
+      body.innerHTML = strategies.map((s, i) => {
+        const share = (raw[i] / sum) * 100;
+        return `<tr>
+          <td><strong><code>${s.name}</code></strong></td>
+          <td>${s.avgScore.toFixed(3)}</td>
+          <td>${s.quoteAcc.toFixed(3)}</td>
+          <td>${s.valAcc.toFixed(3)}</td>
+          <td>${s.halluc.toFixed(3)}</td>
+          <td><strong>${share.toFixed(1)}%</strong></td>
+          <td><div class="bar-bg"><div class="bar-fill" style="width:${share.toFixed(1)}%;background:${s.color}"></div></div></td>
+        </tr>`;
+      }).join("");
+    }
+
+    const slider = document.getElementById("powerSlider");
+    slider.addEventListener("input", () => renderSim(parseFloat(slider.value)));
+    renderSim(3.0);
+
+    const replays = [
+      {
+        label: "Honest Miner (+1.00)",
+        html: `FORM 10-Q — ITEM 2. MANAGEMENT'S DISCUSSION AND ANALYSIS\n\n<span class="hl">Northbridge Semiconductor Inc.</span> (Ticker: NBSC) reported unaudited financial results for <span class="hl">Q2 2026</span>.\n\nTotal revenue for the period was <span class="hl">$418.2 million</span>. Net income totaled <span class="hl">$61.5 million</span>. Operating margin stood at <span class="hl">18.4%</span>.\n\nNo forward-looking financial outlook was issued in this filing.`,
+        verdict: "VERDICT: Exact verbatim quote & (start, end) offset match on all present fields + correct abstention on omitted guidance trap. Score: 1.000."
+      },
+      {
+        label: "Hallucinator (−0.50 → 0.00)",
+        html: `FORM 10-Q — ITEM 2. MANAGEMENT'S DISCUSSION AND ANALYSIS\n\nNorthbridge Semiconductor Inc. (Ticker: NBSC) reported unaudited financial results for Q2 2026.\n\nTotal revenue for the period was $418.2 million. Net income totaled $61.5 million. Operating margin stood at 18.4%.\n\n<span class="hl-bad">[FABRICATED QUOTE] "Per management commentary, guidance_direction was 999.9 million in the quarter." — NOT FOUND IN DOCUMENT</span>`,
+        verdict: "VERDICT: Every claimed quote failed substring verification and guessed an omitted field. Hallucination rate: 100%. Clamped score: 0.000."
+      },
+      {
+        label: "Weak Miner (+0.78)",
+        html: `FORM 10-Q — ITEM 2. MANAGEMENT'S DISCUSSION AND ANALYSIS\n\n<span class="hl">Northbridge Semiconductor Inc.</span> (Ticker: NBSC) reported unaudited financial results for <span class="hl">Q2 2026</span>.\n\nTotal revenue for the period was <span class="hl">$418.2 million</span> (offset: null). Net income totaled <span class="hl">$61.5 million</span> (offset: null). Operating margin stood at <span class="hl">18.4%</span> (offset: null).`,
+        verdict: "VERDICT: Correct values extracted, but missing (start, end) offsets forfeit +0.20 per field. Convex scaling (p=3) halves its emission share vs honest."
+      }
+    ];
+
+    const tabsEl = document.getElementById("replayTabs");
+    const docBox = document.getElementById("docBox");
+    const verdictEl = document.getElementById("replayVerdict");
+
+    function selectReplay(idx) {
+      [...tabsEl.children].forEach((b, i) => b.classList.toggle("active", i === idx));
+      docBox.innerHTML = replays[idx].html;
+      verdictEl.textContent = replays[idx].verdict;
+    }
+
+    replays.forEach((r, i) => {
+      const btn = document.createElement("button");
+      btn.className = "tab";
+      btn.textContent = r.label;
+      btn.onclick = () => selectReplay(i);
+      tabsEl.appendChild(btn);
+    });
+    selectReplay(0);
+  </script>
+</body>
+</html>
