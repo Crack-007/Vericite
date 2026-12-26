@@ -2,6 +2,13 @@
 
 **2026 Bittensor Global Hackathon · Track 1: Build a Subnet**
 
+> **Live on Bittensor Testnet (`wss://test.finney.opentensor.ai:443`) — NetUID `793`**
+> - Registered at block **`8745732`** (extrinsic **`8745732-0006`**)
+> - Block hash: `0x06b2bec080d430f55fc4d6bf50e1a4278f30bea27089818f8f3552aa261ee2d2`
+> - Owner coldkey: `5GeNPKWZWNB25TRykLcLEHZ9K3jAVNHZ84uVhyUfPSBSm2dt`
+> - Owner hotkey: `5GbsizdMwjLHrr57T6WftK5VKNWDG65kaeWw3rnbWzkBxduK`
+> - Verify on-chain: `btcli --network test query metagraph --netuid 793 --json`
+
 VeriCite is a Bittensor v11 subnet where miners extract structured fields from financial and regulatory filings **with exact verbatim quote offsets**. Validators verify every quote deterministically in code — **zero LLM-as-a-judge, zero GPU required** — and reward accurate, grounded extractions using commit-reveal `bt.SetWeights`.
 
 ## Why VeriCite?
