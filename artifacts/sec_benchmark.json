@@ -1,0 +1,96 @@
+{
+  "corpus": "SEC EDGAR real Form 10-Q excerpts (Apple, Microsoft, NVIDIA) \u2014 see data/sec_edgar/filings.json",
+  "filings": [
+    {
+      "task_id": "89851ed66a43",
+      "filing_type": "10-Q",
+      "policies": {
+        "honest": {
+          "score": 1.0,
+          "quote_accuracy": 1.0,
+          "value_accuracy": 1.0,
+          "hallucination_rate": 0.0
+        },
+        "hallucinator": {
+          "score": 0.0,
+          "quote_accuracy": 0.0,
+          "value_accuracy": 0.0,
+          "hallucination_rate": 1.0
+        },
+        "lazy": {
+          "score": 0.0,
+          "quote_accuracy": 0.0,
+          "value_accuracy": 0.0,
+          "hallucination_rate": 0.0
+        },
+        "copycat_from_other_filing": {
+          "score": 0.0,
+          "quote_accuracy": 0.0,
+          "value_accuracy": 0.0,
+          "hallucination_rate": 1.0
+        }
+      }
+    },
+    {
+      "task_id": "c2a901c29975",
+      "filing_type": "10-Q",
+      "policies": {
+        "honest": {
+          "score": 1.0,
+          "quote_accuracy": 1.0,
+          "value_accuracy": 1.0,
+          "hallucination_rate": 0.0
+        },
+        "hallucinator": {
+          "score": 0.0,
+          "quote_accuracy": 0.0,
+          "value_accuracy": 0.0,
+          "hallucination_rate": 1.0
+        },
+        "lazy": {
+          "score": 0.0,
+          "quote_accuracy": 0.0,
+          "value_accuracy": 0.0,
+          "hallucination_rate": 0.0
+        },
+        "copycat_from_other_filing": {
+          "score": 0.0,
+          "quote_accuracy": 0.0,
+          "value_accuracy": 0.0,
+          "hallucination_rate": 1.0
+        }
+      }
+    },
+    {
+      "task_id": "0b69523a7b9a",
+      "filing_type": "10-Q",
+      "policies": {
+        "honest": {
+          "score": 1.0,
+          "quote_accuracy": 1.0,
+          "value_accuracy": 1.0,
+          "hallucination_rate": 0.0
+        },
+        "hallucinator": {
+          "score": 0.0,
+          "quote_accuracy": 0.0,
+          "value_accuracy": 0.0,
+          "hallucination_rate": 1.0
+        },
+        "lazy": {
+          "score": 0.0,
+          "quote_accuracy": 0.0,
+          "value_accuracy": 0.0,
+          "hallucination_rate": 0.0
+        },
+        "copycat_from_other_filing": {
+          "score": 0.0,
+          "quote_accuracy": 0.0,
+          "value_accuracy": 0.0,
+          "hallucination_rate": 1.0
+        }
+      }
+    }
+  ],
+  "honest_mean_score": 1.0
+}

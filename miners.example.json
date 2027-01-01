@@ -1,0 +1,8 @@
+[
+  {"id": "miner-honest", "uid": 1, "url": "http://127.0.0.1:18091"},
+  {"id": "miner-weak", "uid": 2, "url": "http://127.0.0.1:18092"},
+  {"id": "miner-hallucinator", "uid": 3, "url": "http://127.0.0.1:18093"},
+  {"id": "miner-lazy", "uid": 4, "url": "http://127.0.0.1:18094"},
+  {"id": "miner-offset", "uid": 5, "url": "http://127.0.0.1:18095"},
+  {"id": "miner-partial", "uid": 6, "url": "http://127.0.0.1:18096"}
+]

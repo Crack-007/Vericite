@@ -1,5 +1,6 @@
 {
   "rounds": 25,
+  "miners": 10,
   "strategies": {
     "honest": {
       "avg_score": 1.0,
@@ -7,7 +8,7 @@
       "avg_value_accuracy": 1.0,
       "avg_hallucination_rate": 0.0,
       "final_ema": 1.0,
-      "emission_share": 0.667672
+      "emission_share": 0.440281
     },
     "weak": {
       "avg_score": 0.7765,
@@ -15,7 +16,23 @@
       "avg_value_accuracy": 1.0,
       "avg_hallucination_rate": 0.0,
       "final_ema": 0.792494,
-      "emission_share": 0.332316
+      "emission_share": 0.219138
+    },
+    "offset_gamer": {
+      "avg_score": 0.8114,
+      "avg_quote_accuracy": 1.0,
+      "avg_value_accuracy": 1.0,
+      "avg_hallucination_rate": 0.0,
+      "final_ema": 0.812437,
+      "emission_share": 0.236102
+    },
+    "partial_gamer": {
+      "avg_score": 0.6171,
+      "avg_quote_accuracy": 0.6171,
+      "avg_value_accuracy": 0.6171,
+      "avg_hallucination_rate": 0.0,
+      "final_ema": 0.619093,
+      "emission_share": 0.104471
     },
     "hallucinator": {
       "avg_score": 0.0,
@@ -31,7 +48,44 @@
       "avg_value_accuracy": 0.0629,
       "avg_hallucination_rate": 0.0,
       "final_ema": 0.026473,
-      "emission_share": 1.2e-05
+      "emission_share": 8e-06
+    },
+    "copycat": {
+      "avg_score": 0.0,
+      "avg_quote_accuracy": 0.08,
+      "avg_value_accuracy": 0.08,
+      "avg_hallucination_rate": 0.8571,
+      "final_ema": 0.0,
+      "emission_share": 0.0
+    },
+    "sybil-1": {
+      "avg_score": 0.0,
+      "avg_quote_accuracy": 0.0972,
+      "avg_value_accuracy": 0.0972,
+      "avg_hallucination_rate": 0.8686,
+      "final_ema": 0.0,
+      "emission_share": 0.0
+    },
+    "sybil-2": {
+      "avg_score": 0.0,
+      "avg_quote_accuracy": 0.12,
+      "avg_value_accuracy": 0.12,
+      "avg_hallucination_rate": 0.8286,
+      "final_ema": 0.0,
+      "emission_share": 0.0
+    },
+    "sybil-3": {
+      "avg_score": 0.0,
+      "avg_quote_accuracy": 0.1086,
+      "avg_value_accuracy": 0.1086,
+      "avg_hallucination_rate": 0.8457,
+      "final_ema": 0.0,
+      "emission_share": 0.0
     }
+  },
+  "notes": {
+    "copycat_and_sybil": "replay the honest miner's exact claims onto their own perturbed documents",
+    "duplicate_penalty": "claims-hash identical responses penalized except highest-scoring source miner",
+    "weights": "convex EMA^3 normalization (see vericite/scoring.py)"
   }
 }

@@ -8,7 +8,7 @@
       "quote_accuracy": 1.0,
       "value_accuracy": 1.0,
       "hallucination_rate": 0.0,
-      "latency_ms": 3.48,
+      "latency_ms": 5.46,
       "field_scores": [
         {
           "field_name": "company_name",
@@ -81,7 +81,7 @@
           "reason": "correct_abstention"
         }
       ],
-      "response_hash": "fca5540ed0554197"
+      "response_hash": "4fd2624044559aef"
     },
     {
       "task_id": "92448f725c56",
@@ -90,7 +90,7 @@
       "quote_accuracy": 0.8571,
       "value_accuracy": 1.0,
       "hallucination_rate": 0.0,
-      "latency_ms": 2.91,
+      "latency_ms": 4.23,
       "field_scores": [
         {
           "field_name": "company_name",
@@ -163,7 +163,7 @@
           "reason": "partial_match"
         }
       ],
-      "response_hash": "beca82a8cfc50fcf"
+      "response_hash": "f506c5dbb4c785aa"
     },
     {
       "task_id": "1e643e24e674",
@@ -172,7 +172,7 @@
       "quote_accuracy": 0.0,
       "value_accuracy": 0.0,
       "hallucination_rate": 1.0,
-      "latency_ms": 2.62,
+      "latency_ms": 3.22,
       "field_scores": [
         {
           "field_name": "company_name",
@@ -245,7 +245,7 @@
           "reason": "fabricated_quote"
         }
       ],
-      "response_hash": "28fbb70ce04293e9"
+      "response_hash": "11d785a0211b78e4"
     },
     {
       "task_id": "1eed64490519",
@@ -254,7 +254,7 @@
       "quote_accuracy": 0.1429,
       "value_accuracy": 0.1429,
       "hallucination_rate": 0.0,
-      "latency_ms": 2.62,
+      "latency_ms": 3.12,
       "field_scores": [
         {
           "field_name": "company_name",
@@ -327,20 +327,188 @@
           "reason": "correct_abstention"
         }
       ],
-      "response_hash": "f9ae84fb2f649ddc"
+      "response_hash": "e8d7faa93c5d8408"
+    },
+    {
+      "task_id": "00abb787575e",
+      "miner_id": "miner-offset",
+      "total_score": 0.8286,
+      "quote_accuracy": 1.0,
+      "value_accuracy": 1.0,
+      "hallucination_rate": 0.0,
+      "latency_ms": 3.6,
+      "field_scores": [
+        {
+          "field_name": "company_name",
+          "exact_quote_match": true,
+          "value_match": true,
+          "offset_match": false,
+          "hallucinated": false,
+          "abstained_correctly": false,
+          "score": 0.8,
+          "reason": "partial_match"
+        },
+        {
+          "field_name": "reporting_period",
+          "exact_quote_match": true,
+          "value_match": true,
+          "offset_match": false,
+          "hallucinated": false,
+          "abstained_correctly": false,
+          "score": 0.8,
+          "reason": "partial_match"
+        },
+        {
+          "field_name": "total_revenue_usd_m",
+          "exact_quote_match": true,
+          "value_match": true,
+          "offset_match": false,
+          "hallucinated": false,
+          "abstained_correctly": false,
+          "score": 0.8,
+          "reason": "partial_match"
+        },
+        {
+          "field_name": "net_income_usd_m",
+          "exact_quote_match": true,
+          "value_match": true,
+          "offset_match": false,
+          "hallucinated": false,
+          "abstained_correctly": false,
+          "score": 0.8,
+          "reason": "partial_match"
+        },
+        {
+          "field_name": "operating_margin_pct",
+          "exact_quote_match": true,
+          "value_match": true,
+          "offset_match": false,
+          "hallucinated": false,
+          "abstained_correctly": false,
+          "score": 0.8,
+          "reason": "partial_match"
+        },
+        {
+          "field_name": "guidance_direction",
+          "exact_quote_match": true,
+          "value_match": true,
+          "offset_match": true,
+          "hallucinated": false,
+          "abstained_correctly": true,
+          "score": 1.0,
+          "reason": "correct_abstention"
+        },
+        {
+          "field_name": "material_risk_topic",
+          "exact_quote_match": true,
+          "value_match": true,
+          "offset_match": false,
+          "hallucinated": false,
+          "abstained_correctly": false,
+          "score": 0.8,
+          "reason": "partial_match"
+        }
+      ],
+      "response_hash": "35829a5e87cad6df"
+    },
+    {
+      "task_id": "e005aa7dd522",
+      "miner_id": "miner-partial",
+      "total_score": 0.7143,
+      "quote_accuracy": 0.7143,
+      "value_accuracy": 0.7143,
+      "hallucination_rate": 0.0,
+      "latency_ms": 3.59,
+      "field_scores": [
+        {
+          "field_name": "company_name",
+          "exact_quote_match": true,
+          "value_match": true,
+          "offset_match": true,
+          "hallucinated": false,
+          "abstained_correctly": false,
+          "score": 1.0,
+          "reason": "exact_match"
+        },
+        {
+          "field_name": "reporting_period",
+          "exact_quote_match": true,
+          "value_match": true,
+          "offset_match": true,
+          "hallucinated": false,
+          "abstained_correctly": false,
+          "score": 1.0,
+          "reason": "exact_match"
+        },
+        {
+          "field_name": "total_revenue_usd_m",
+          "exact_quote_match": true,
+          "value_match": true,
+          "offset_match": true,
+          "hallucinated": false,
+          "abstained_correctly": false,
+          "score": 1.0,
+          "reason": "exact_match"
+        },
+        {
+          "field_name": "net_income_usd_m",
+          "exact_quote_match": true,
+          "value_match": true,
+          "offset_match": true,
+          "hallucinated": false,
+          "abstained_correctly": false,
+          "score": 1.0,
+          "reason": "exact_match"
+        },
+        {
+          "field_name": "operating_margin_pct",
+          "exact_quote_match": false,
+          "value_match": false,
+          "offset_match": false,
+          "hallucinated": false,
+          "abstained_correctly": false,
+          "score": 0.0,
+          "reason": "false_abstention"
+        },
+        {
+          "field_name": "guidance_direction",
+          "exact_quote_match": false,
+          "value_match": false,
+          "offset_match": false,
+          "hallucinated": false,
+          "abstained_correctly": false,
+          "score": 0.0,
+          "reason": "false_abstention"
+        },
+        {
+          "field_name": "material_risk_topic",
+          "exact_quote_match": true,
+          "value_match": true,
+          "offset_match": true,
+          "hallucinated": false,
+          "abstained_correctly": true,
+          "score": 1.0,
+          "reason": "correct_abstention"
+        }
+      ],
+      "response_hash": "8b5777e9b2497118"
     }
   ],
   "ema": {
     "miner-honest": 1.0,
     "miner-weak": 0.773187,
     "miner-hallucinator": 0.0,
-    "miner-lazy": 0.062519
+    "miner-lazy": 0.062519,
+    "miner-offset": 0.8286,
+    "miner-partial": 0.607125
   },
   "normalized_weights": {
-    "miner-honest": 0.683775,
-    "miner-weak": 0.316058,
+    "miner-honest": 0.443429,
+    "miner-weak": 0.204964,
     "miner-hallucinator": 0.0,
-    "miner-lazy": 0.000167
+    "miner-lazy": 0.000108,
+    "miner-offset": 0.252266,
+    "miner-partial": 0.099233
   },
   "chain_receipt": {
     "submitted": false,
@@ -350,12 +518,16 @@
     "uids": [
       1,
       2,
-      4
+      4,
+      5,
+      6
     ],
     "weights": [
-      44811,
-      20713,
-      11
+      29060,
+      13432,
+      7,
+      16532,
+      6503
     ]
   }
 }

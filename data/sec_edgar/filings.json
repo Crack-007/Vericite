@@ -1,0 +1,91 @@
+{
+  "source": "SEC EDGAR Archives (www.sec.gov) \u2014 public U.S. government filings",
+  "rebuild": "python3 scripts/fetch_sec_edgar.py",
+  "notes": "Short verbatim excerpts (cover line + income-statement lines) of real Form 10-Q filings, whitespace-normalized from the filed HTML. Field values are as reported in the income statement (USD millions). Ground-truth offsets are computed by vericite/sec_corpus.py via exact quote search, so they are correct by construction.",
+  "filings": [
+    {
+      "company": "Apple Inc.",
+      "ticker": "AAPL",
+      "cik": "0000320193",
+      "accession": "0000320193-24-000069",
+      "form": "10-Q",
+      "period_end": "2024-03-30",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000069/aapl-20240330.htm",
+      "document_text": "Apple Inc. Form 10-Q For the Fiscal Quarter Ended March 30, 2024\n\nTotal net sales 90,753 94,836 210,328 211,990 Cost of sales: Products 42,424 46,795 100,864 107,560 Services 6,058 6,065 12,338 12,122 Total cost of sales 48,482 52,860 113,202 119,682 Gross margin 42,271 41,976 97,126 92,308 Operating expenses: Research and development 7,903 7,457 15,599 15,166 Selling, general and administrative 6,468 6,201 13,254 12,808 Total operating expenses 14,371 13,658 28,853 27,974 Operating income 27,900 28,318 68,273 64,334 Other income/(expense), net 158 64 108 ( 329 ) Income before provision for income taxes 28,058 28,382 68,381 64,005 Provision for income taxes 4,422 4,222 10,829 9,847 Net income $ 23,636 $ 24,160 $ 57,552 $ 54,158",
+      "fields": {
+        "company_name": {
+          "value": "Apple Inc.",
+          "quote": "Apple Inc."
+        },
+        "reporting_period": {
+          "value": "Fiscal Quarter Ended March 30, 2024",
+          "quote": "Fiscal Quarter Ended March 30, 2024"
+        },
+        "total_revenue_usd_m": {
+          "value": "90,753",
+          "quote": "Total net sales 90,753"
+        },
+        "net_income_usd_m": {
+          "value": "23,636",
+          "quote": "Net income $ 23,636"
+        }
+      }
+    },
+    {
+      "company": "Microsoft Corporation",
+      "ticker": "MSFT",
+      "cik": "0000789019",
+      "accession": "0000950170-24-048288",
+      "form": "10-Q",
+      "period_end": "2024-03-31",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024048288/msft-20240331.htm",
+      "document_text": "MICROSOFT CORPORATION FORM 10-Q For the Quarter Ended March 31, 2024\n\nTotal revenue 61,858 52,857 180,395 155,726 Cost of revenue: Product 4,339 3,941 13,834 13,933 Service and other 14,166 12,187 40,596 35,135 Total cost of revenue 18,505 16,128 54,430 49,068 Gross margin 43,353 36,729 125,965 106,658 Research and development 7,653 6,984 21,454 20,456 Sales and marketing 6,207 5,750 17,640 16,555 General and administrative 1,912 1,643 5,363 5,378 Operating income 27,581 22,352 81,508 64,269 Other income (expense), net ( 854 ) 321 ( 971 ) 315 Income before income taxes 26,727 22,673 80,537 64,584 Provision for income taxes 4,788 4,374 14,437 12,304 Net income $ 21,939 $ 18,299 $ 66,100 $ 52,280",
+      "fields": {
+        "company_name": {
+          "value": "Microsoft Corporation",
+          "quote": "MICROSOFT CORPORATION"
+        },
+        "reporting_period": {
+          "value": "Quarter Ended March 31, 2024",
+          "quote": "Quarter Ended March 31, 2024"
+        },
+        "total_revenue_usd_m": {
+          "value": "61,858",
+          "quote": "Total revenue 61,858"
+        },
+        "net_income_usd_m": {
+          "value": "21,939",
+          "quote": "Net income $ 21,939"
+        }
+      }
+    },
+    {
+      "company": "NVIDIA Corporation",
+      "ticker": "NVDA",
+      "cik": "0001045810",
+      "accession": "0001045810-24-000124",
+      "form": "10-Q",
+      "period_end": "2024-04-28",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000124/nvda-20240428.htm",
+      "document_text": "NVIDIA Corporation Form 10-Q For the Quarter Ended April 28, 2024\n\nRevenue $ 26,044 $ 7,192 Cost of revenue 5,638 2,544 Gross profit 20,406 4,648 Operating expenses Research and development 2,720 1,875 Sales, general and administrative 777 633 Total operating expenses 3,497 2,508 Operating income 16,909 2,140 Interest income 359 150 Interest expense ( 64 ) ( 66 ) Other, net 75 ( 15 ) Other income (expense), net 370 69 Income before income tax 17,279 2,209 Income tax expense 2,398 166 Net income $ 14,881 $ 2,043\n\nRevenue was $26.0 billion, up 262% from a year ago and up 18% sequentially.",
+      "fields": {
+        "company_name": {
+          "value": "NVIDIA Corporation",
+          "quote": "NVIDIA Corporation"
+        },
+        "reporting_period": {
+          "value": "Quarter Ended April 28, 2024",
+          "quote": "Quarter Ended April 28, 2024"
+        },
+        "total_revenue_usd_m": {
+          "value": "26,044",
+          "quote": "Revenue $ 26,044"
+        },
+        "net_income_usd_m": {
+          "value": "14,881",
+          "quote": "Net income $ 14,881"
+        }
+      }
+    }
+  ]
+}

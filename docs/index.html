@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeriCite — Citation-Grounded Financial Extraction Subnet (NetUID 793)</title>
+  <style>
+    :root {
+      --bg: #0b0e14; --card: #121722; --border: #232b3b; --text: #e6edf3;
+      --muted: #8b949e; --accent: #38bdf8; --good: #34d399; --warn: #fbbf24; --bad: #f87171;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; padding: 28px 20px 60px; }
+    .wrap { max-width: 1040px; margin: 0 auto; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 18px; margin-bottom: 24px; }
+    h1 { font-size: 1.8rem; letter-spacing: -0.02em; }
+    .badge { display: inline-block; font-size: 0.78rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--accent); color: var(--accent); background: rgba(56,189,248,0.1); margin: 2px 0; }
+    .badge-live { border-color: var(--good); color: var(--good); background: rgba(52,211,153,0.1); }
+    .sub { color: var(--muted); font-size: 0.95rem; margin-top: 6px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 22px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; }
+    .kpi-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .kpi-val { font-size: 1.7rem; font-weight: 700; margin-top: 6px; }
+    .good { color: var(--good); } .warn { color: var(--warn); } .bad { color: var(--bad); }
+    h2 { font-size: 1.15rem; margin-bottom: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; }
+    .bar-bg { width: 100%; height: 10px; background: #1e2636; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+    .controls { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+    .controls label { font-size: 0.88rem; color: var(--muted); }
+    .doc-box { background: #0e121b; border: 1px solid var(--border); border-radius: 8px; padding: 14px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.84rem; white-space: pre-wrap; margin-bottom: 12px; }
+    .hl { background: rgba(52,211,153,0.25); color: #a7f3d0; padding: 1px 3px; border-radius: 3px; }
+    .hl-bad { background: rgba(248,113,113,0.25); color: #fecaca; padding: 1px 3px; border-radius: 3px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+    .tab { background: #171e2c; border: 1px solid var(--border); color: var(--text); padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; }
+    .tab.active { border-color: var(--accent); color: var(--accent); background: rgba(56,189,248,0.12); }
+    .section { margin-bottom: 22px; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.86em; }
+    .mono-sm { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem; word-break: break-all; color: var(--muted); }
+    a { color: var(--accent); }
+    footer { color: var(--muted); font-size: 0.82rem; margin-top: 28px; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>VeriCite</h1>
+        <p class="sub">Citation-Grounded Financial &amp; Regulatory Extraction Subnet · Bittensor SDK v11</p>
+      </div>
+      <div>
+        <span class="badge badge-live">● LIVE Testnet NetUID 793</span><br />
+        <span class="badge">Track 1 · Zero-LLM Verifier · CPU-Only</span>
+      </div>
+    </header>
+
+    <div class="card section">
+      <h2>Live Deployment — Bittensor Testnet (`test.finney`)</h2>
+      <table>
+        <tbody>
+          <tr><td style="width:26%;">NetUID</td><td><strong>793</strong> · registered block <code>8745732</code> (extrinsic <code>8745732-0006</code>) · activated <code>8745776-0006</code></td></tr>
+          <tr><td>Metagraph</td><td>UID 0 validator/owner <span class="mono-sm">5GbsizdMwjLHrr57T6WftK5VKNWDG65kaeWw3rnbWzkBxduK</span> · UID 1 miner <span class="mono-sm">5DV8HmBM6owBkKbXpUF8Yi5Z83ioEnMGL4dSNTVmSHbrS1mj</span> · commit-reveal weights <strong>enabled</strong> (tempo 360, rate limit 100 blocks)</td></tr>
+          <tr><td>Verify yourself</td><td><code>btcli --network test query metagraph --netuid 793 --json</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="kpi-label">Honest Emission — Attack Lab (p=3)</div>
+        <div class="kpi-val good">44.0%</div>
+        <div class="sub">Largest share of 10-miner field · 17/17 tests pass</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Copycat + Sybil×3 + Hallucinator</div>
+        <div class="kpi-val bad">0.0%</div>
+        <div class="sub">Per-miner perturbation + claims-hash copy penalty</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Real SEC Filings — Honest Score</div>
+        <div class="kpi-val good">1.000</div>
+        <div class="sub">Apple · Microsoft · NVIDIA 10-Q excerpts (SEC EDGAR)</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Extract + Verify Speed (measured)</div>
+        <div class="kpi-val">0.13 ms<span style="font-size:0.9rem;">/doc</span></div>
+        <div class="sub">7,842 docs/sec single-thread CPU · $0 API cost</div>
+      </div>
+    </div>
+
+    <div class="card section">
+      <h2>Attack Lab (25 rounds × 10 miners) — Interactive Reward Curve</h2>
+      <p class="sub" style="margin-bottom:10px;">Each miner serves a uniquely perturbed filing per round. Copycat/Sybil miners replay the honest miner's exact response onto their own different documents.</p>
+      <div class="controls">
+        <label for="powerSlider">Convexity exponent (<code>weight ∝ EMA^p</code>): <strong id="powerVal">3.0</strong></label>
+        <input id="powerSlider" type="range" min="1" max="5" step="0.5" value="3" />
+      </div>
+      <table>
+        <thead>
+          <tr><th>Strategy</th><th>Avg Score</th><th>Quote Acc</th><th>Value Acc</th><th>Halluc Rate</th><th>Emission Share</th><th style="width:26%;">Distribution</th></tr>
+        </thead>
+        <tbody id="simBody"></tbody>
+      </table>
+      <p class="sub" style="margin-top:10px;">Reproduce: <code>PYTHONPATH=. python3 scripts/simulate.py</code> → <code>artifacts/simulation.json</code></p>
+    </div>
+
+    <div class="card section">
+      <h2>Deterministic Verifier Replay (Example Filing)</h2>
+      <div class="tabs" id="replayTabs"></div>
+      <div class="doc-box" id="docBox"></div>
+      <div id="replayVerdict" class="sub"></div>
+    </div>
+
+    <div class="card section">
+      <h2>Real SEC EDGAR Benchmark — Same Verifier, Real Filed Text</h2>
+      <p class="sub" style="margin-bottom:10px;">Verbatim excerpts of real Form 10-Q filings (<code>data/sec_edgar/filings.json</code>, rebuilt by <code>scripts/fetch_sec_edgar.py</code>). NVIDIA's excerpt includes MD&amp;A prose rounding revenue to “$26.0 billion” — the grounded quote is the exact income-statement line “Revenue $ 26,044” (USD millions).</p>
+      <table>
+        <thead><tr><th>Filing</th><th>Revenue (USD m)</th><th>Net Income (USD m)</th><th>Honest</th><th>Hallucinator</th><th>Copycat*</th><th>Lazy</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Apple</strong> 10-Q · ended 2024-03-30</td><td>90,753</td><td>23,636</td><td class="good"><strong>1.000</strong></td><td class="bad">0.000</td><td class="bad">0.000</td><td>0.000</td></tr>
+          <tr><td><strong>Microsoft</strong> 10-Q · ended 2024-03-31</td><td>61,858</td><td>21,939</td><td class="good"><strong>1.000</strong></td><td class="bad">0.000</td><td class="bad">0.000</td><td>0.000</td></tr>
+          <tr><td><strong>NVIDIA</strong> 10-Q · ended 2024-04-28</td><td>26,044</td><td>14,881</td><td class="good"><strong>1.000</strong></td><td class="bad">0.000</td><td class="bad">0.000</td><td>0.000</td></tr>
+        </tbody>
+      </table>
+      <p class="sub" style="margin-top:10px;">*Copycat replays another filing's honest claims. Reproduce: <code>PYTHONPATH=. python3 scripts/sec_benchmark.py</code> → <code>artifacts/sec_benchmark.json</code></p>
+    </div>
+
+    <div class="card section">
+      <h2>Economics — Measured, Not Modeled (except where labeled)</h2>
+      <table>
+        <tbody>
+          <tr><td style="width:34%;">Extract + verify throughput</td><td><strong>7,842 docs/sec</strong> (0.13 ms/doc, best of 2 runs, 2,000 docs, single CPU thread) — <code>scripts/benchmark.py</code></td></tr>
+          <tr><td>VeriCite verification API cost</td><td><strong>$0</strong> — local deterministic Python, no GPU, no judge model</td></tr>
+          <tr><td>LLM-judge alternative (estimate)</td><td>≈ <strong>$0.42 / 1,000 docs</strong> at GPT-4o-mini-class list prices (2,000 in / 200 out tokens per doc; assumptions in <code>artifacts/benchmark.json</code>)</td></tr>
+          <tr><td>At 1M-document scale</td><td>VeriCite ≈ 2.1 min single-thread CPU vs ≈ $420 LLM-judge estimate — before latency, rate limits, and judge variance</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card section">
+      <h2>End-to-End Local HTTP Run (Bittensor v11 Protocol)</h2>
+      <p class="sub" style="margin-bottom:10px;">Real FastAPI miners queried by the async <code>httpx</code> validator across 5 rounds (<code>scripts/demo_local.py</code>):</p>
+      <table>
+        <thead><tr><th>Miner ID</th><th>UID</th><th>Policy</th><th>Final EMA</th><th>Normalized Weight (p=3)</th></tr></thead>
+        <tbody>
+          <tr><td><code>miner-honest</code></td><td>1</td><td>honest</td><td class="good">1.0000</td><td class="good"><strong>44.99%</strong></td></tr>
+          <tr><td><code>miner-offset</code></td><td>5</td><td>offset_gamer</td><td class="warn">0.8161</td><td class="warn">24.45%</td></tr>
+          <tr><td><code>miner-weak</code></td><td>2</td><td>weak</td><td class="warn">0.7787</td><td class="warn">21.24%</td></tr>
+          <tr><td><code>miner-partial</code></td><td>6</td><td>partial_gamer</td><td class="warn">0.5915</td><td class="warn">9.31%</td></tr>
+          <tr><td><code>miner-hallucinator</code></td><td>3</td><td>hallucinator</td><td class="bad">0.0000</td><td class="bad">0.00%</td></tr>
+          <tr><td><code>miner-lazy</code></td><td>4</td><td>lazy</td><td class="bad">0.0352</td><td class="bad">0.00%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <footer>
+      VeriCite · 2026 Bittensor Global Hackathon (Track 1: Build a Subnet) · Live on testnet as NetUID 793 ·
+      <a href="https://github.com/Crack-007/Vericite">github.com/Crack-007/Vericite</a>
+    </footer>
+  </div>
+
+  <script>
+    const strategies = [
+      { name: "honest", avgScore: 1.0, quoteAcc: 1.0, valAcc: 1.0, halluc: 0.0, ema: 1.0, color: "#34d399" },
+      { name: "offset_gamer", avgScore: 0.811, quoteAcc: 1.0, valAcc: 1.0, halluc: 0.0, ema: 0.812437, color: "#2dd4bf" },
+      { name: "weak", avgScore: 0.776, quoteAcc: 0.891, valAcc: 1.0, halluc: 0.0, ema: 0.792494, color: "#fbbf24" },
+      { name: "partial_gamer", avgScore: 0.617, quoteAcc: 0.617, valAcc: 0.617, halluc: 0.0, ema: 0.619093, color: "#fb923c" },
+      { name: "lazy", avgScore: 0.063, quoteAcc: 0.063, valAcc: 0.063, halluc: 0.0, ema: 0.026473, color: "#64748b" },
+      { name: "hallucinator", avgScore: 0.0, quoteAcc: 0.0, valAcc: 0.0, halluc: 1.0, ema: 0.0, color: "#f87171" },
+      { name: "copycat", avgScore: 0.0, quoteAcc: 0.08, valAcc: 0.08, halluc: 0.857, ema: 0.0, color: "#ef4444" },
+      { name: "sybil-1", avgScore: 0.0, quoteAcc: 0.097, valAcc: 0.097, halluc: 0.869, ema: 0.0, color: "#dc2626" },
+      { name: "sybil-2", avgScore: 0.0, quoteAcc: 0.12, valAcc: 0.12, halluc: 0.829, ema: 0.0, color: "#b91c1c" },
+      { name: "sybil-3", avgScore: 0.0, quoteAcc: 0.109, valAcc: 0.109, halluc: 0.846, ema: 0.0, color: "#991b1b" },
+    ];
+
+    function renderSim(power) {
+      document.getElementById("powerVal").textContent = power.toFixed(1);
+      const raw = strategies.map(s => Math.pow(Math.max(0, s.ema), power));
+      const sum = raw.reduce((a, b) => a + b, 0) || 1;
+      document.getElementById("simBody").innerHTML = strategies.map((s, i) => {
+        const share = (raw[i] / sum) * 100;
+        return "<tr>" +
+          "<td><strong><code>" + s.name + "</code></strong></td>" +
+          "<td>" + s.avgScore.toFixed(3) + "</td>" +
+          "<td>" + s.quoteAcc.toFixed(3) + "</td>" +
+          "<td>" + s.valAcc.toFixed(3) + "</td>" +
+          "<td>" + s.halluc.toFixed(3) + "</td>" +
+          "<td><strong>" + share.toFixed(1) + "%</strong></td>" +
+          "<td><div class=\"bar-bg\"><div class=\"bar-fill\" style=\"width:" + share.toFixed(1) + "%;background:" + s.color + "\"></div></div></td>" +
+          "</tr>";
+      }).join("");
+    }
+
+    const slider = document.getElementById("powerSlider");
+    slider.addEventListener("input", () => renderSim(parseFloat(slider.value)));
+    renderSim(3.0);
+
+    const replays = [
+      {
+        label: "Honest Miner (+1.00)",
+        html: `FORM 10-Q — ITEM 2. MANAGEMENT'S DISCUSSION AND ANALYSIS
+
+<span class="hl">Northbridge Semiconductor Inc.</span> (Ticker: NBSC) reported unaudited financial results for <span class="hl">Q2 2026</span>.
+
+Total revenue for the period was <span class="hl">$418.2 million</span>. Net income totaled <span class="hl">$61.5 million</span>. Operating margin stood at <span class="hl">18.4%</span>.
+
+No forward-looking financial outlook was issued in this filing.`,
+        verdict: "VERDICT: Exact verbatim quote & (start, end) offset match on all present fields + correct abstention on omitted guidance trap. Score: 1.000."
+      },
+      {
+        label: "Hallucinator (−0.50 → 0.00)",
+        html: `FORM 10-Q — ITEM 2. MANAGEMENT'S DISCUSSION AND ANALYSIS
+
+Northbridge Semiconductor Inc. (Ticker: NBSC) reported unaudited financial results for Q2 2026.
+
+Total revenue for the period was $418.2 million. Net income totaled $61.5 million. Operating margin stood at 18.4%.
+
+<span class="hl-bad">[FABRICATED QUOTE] "Per management commentary, guidance_direction was 999.9 million in the quarter." — NOT FOUND IN DOCUMENT</span>`,
+        verdict: "VERDICT: Every claimed quote failed substring verification and guessed an omitted field. Hallucination rate: 100%. Clamped score: 0.000."
+      },
+      {
+        label: "Weak Miner (+0.78)",
+        html: `FORM 10-Q — ITEM 2. MANAGEMENT'S DISCUSSION AND ANALYSIS
+
+<span class="hl">Northbridge Semiconductor Inc.</span> (Ticker: NBSC) reported unaudited financial results for <span class="hl">Q2 2026</span>.
+
+Total revenue for the period was <span class="hl">$418.2 million</span> (offset: null). Net income totaled <span class="hl">$61.5 million</span> (offset: null). Operating margin stood at <span class="hl">18.4%</span> (offset: null).`,
+        verdict: "VERDICT: Correct values extracted, but missing (start, end) offsets forfeit +0.20 per field. Convex scaling (p=3) cuts its emission share to about half of honest."
+      },
+      {
+        label: "Copycat Replay (0.00)",
+        html: `FORM 10-Q — ITEM 2. MANAGEMENT'S DISCUSSION AND ANALYSIS
+
+<span class="hl-bad">[COPYCAT SUBMITS ANOTHER MINER'S RESPONSE]</span> Claimed company: <span class="hl-bad">"Meridian Logistics Corp."</span>
+Claimed revenue quote: <span class="hl-bad">"$1,204.7 million"</span> at offsets copied from a different, perturbed filing.
+
+<span class="hl">Actual document:</span> Solstice Grid Technologies (Ticker: SGRD) … Total revenue for the period was $986.3 million.`,
+        verdict: "VERDICT: Copied quotes/values/offsets do not exist in this miner's perturbed document → fabricated-quote penalties. Score: 0.000, emission 0.0% — copying cannot farm rewards."
+      }
+    ];
+
+    const tabsEl = document.getElementById("replayTabs");
+    const docBox = document.getElementById("docBox");
+    const verdictEl = document.getElementById("replayVerdict");
+
+    function selectReplay(idx) {
+      [...tabsEl.children].forEach((b, i) => b.classList.toggle("active", i === idx));
+      docBox.innerHTML = replays[idx].html;
+      verdictEl.textContent = replays[idx].verdict;
+    }
+
+    replays.forEach((r, i) => {
+      const btn = document.createElement("button");
+      btn.className = "tab";
+      btn.textContent = r.label;
+      btn.onclick = () => selectReplay(i);
+      tabsEl.appendChild(btn);
+    });
+    selectReplay(0);
+  </script>
+</body>
+</html>

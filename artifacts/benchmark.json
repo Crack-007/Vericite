@@ -1,0 +1,19 @@
+{
+  "docs": 2000,
+  "extract_and_verify_seconds_best_of_2": 0.255,
+  "docs_per_second": 7842.2,
+  "ms_per_doc": 0.1275,
+  "hardware": "single CPU thread, local Python (see docs/PITCH.md economics)",
+  "vericite_verification_cost_usd_per_1000_docs": 0.0,
+  "llm_judge_comparison": {
+    "assumptions": {
+      "input_tokens_per_doc": 2000,
+      "output_tokens_per_doc": 200,
+      "usd_per_1m_input_tokens": 0.15,
+      "usd_per_1m_output_tokens": 0.6,
+      "note": "Illustrative GPT-4o-mini-class list pricing; VeriCite verification itself is local CPU code with zero API cost."
+    },
+    "estimated_usd_per_1000_docs": 0.42,
+    "note": "LLM-judge figure is an estimate from stated token assumptions; VeriCite figure is measured local compute."
+  }
+}

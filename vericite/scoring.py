@@ -14,17 +14,28 @@ class ScoreBook:
         self.history: Dict[str, List[float]] = {}
 
     def update(self, round_scores: Dict[str, float], response_hashes: Dict[str, str] | None = None) -> Dict[str, float]:
-        """Update EMAs for one round, penalizing duplicate response hashes (lazy copying)."""
+        """Update EMAs for one round, penalizing duplicate response hashes (copying).
+
+        Duplicate claims hashes across miners serving uniquely perturbed
+        tasks indicate copying/replay. The highest-scoring miner in each
+        duplicate cluster is exempted as the presumed source miner (it
+        verified correctly against its own document, which a copier
+        replaying its claims on a different document cannot do); every
+        other miner in the cluster takes the copy penalty. Ties at the
+        top score are broken by lexicographically first miner_id so the
+        rule is deterministic and reproducible.
+        """
         adjusted = dict(round_scores)
         if response_hashes:
-            counts: Dict[str, List[str]] = {}
+            clusters: Dict[str, List[str]] = {}
             for mid, h in response_hashes.items():
-                counts.setdefault(h, []).append(mid)
-            for h, mids in counts.items():
+                clusters.setdefault(h, []).append(mid)
+            for h, mids in clusters.items():
                 if len(mids) > 1:
-                    # Identical responses to uniquely perturbed tasks indicate copying.
+                    representative = sorted(mids, key=lambda m: (-adjusted[m], m))[0]
                     for mid in mids:
-                        adjusted[mid] = adjusted[mid] * (1.0 - self.copy_penalty)
+                        if mid != representative:
+                            adjusted[mid] = adjusted[mid] * (1.0 - self.copy_penalty)
 
         for mid, sc in adjusted.items():
             prev = self.ema.get(mid, sc)

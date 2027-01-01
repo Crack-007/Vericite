@@ -4,13 +4,17 @@
     "miner-honest": 1.0,
     "miner-weak": 0.778661,
     "miner-hallucinator": 0.0,
-    "miner-lazy": 0.035167
+    "miner-lazy": 0.035167,
+    "miner-offset": 0.816088,
+    "miner-partial": 0.591496
   },
   "final_weights": {
-    "miner-honest": 0.679276,
-    "miner-weak": 0.320695,
+    "miner-honest": 0.44992,
+    "miner-weak": 0.212413,
     "miner-hallucinator": 0.0,
-    "miner-lazy": 3e-05
+    "miner-lazy": 2e-05,
+    "miner-offset": 0.244538,
+    "miner-partial": 0.093109
   },
   "receipts_dir": "artifacts/rounds"
 }

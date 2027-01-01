@@ -73,6 +73,14 @@ async def run_validator(
                 weights=u16_vals,
                 dry_run=not live_weights,
             )
+            if live_weights and not chain_receipt.get("submitted"):
+                # Never crash the round loop (e.g. 100-block SetWeights rate
+                # limit on testnet): the receipt records why and when to retry.
+                print(
+                    f"[Round {r}] WARNING bt.SetWeights not submitted: "
+                    f"{chain_receipt.get('error_type')}: {chain_receipt.get('error')} "
+                    f"(retry_after_blocks={chain_receipt.get('retry_after_blocks')})"
+                )
             receipt = {
                 "round_id": r,
                 "verifications": verifications,

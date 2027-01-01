@@ -8,7 +8,7 @@ from typing import List, Optional
 from fastapi import FastAPI
 from pydantic import BaseModel
 
-from vericite.extractor import extract_with_policy
+from vericite.extractor import POLICIES, extract_with_policy
 from vericite.schema import FIELD_NAMES
 
 
@@ -48,7 +48,7 @@ def main() -> None:
     parser.add_argument("--host", default="0.0.0.0")
     parser.add_argument("--port", type=int, default=8091)
     parser.add_argument("--miner-id", default="miner-honest")
-    parser.add_argument("--policy", choices=["honest", "weak", "hallucinator", "lazy"], default="honest")
+    parser.add_argument("--policy", choices=list(POLICIES), default="honest")
     args = parser.parse_args()
 
     import uvicorn

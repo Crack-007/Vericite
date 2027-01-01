@@ -22,8 +22,16 @@ def _norm(s: str | None) -> str:
 
 
 def _hash_response(response: MinerResponse) -> str:
+    """Claims-only hash for copy/replay detection.
+
+    ``task_id`` is deliberately excluded: miners receive uniquely perturbed
+    documents, so identical *claims* (field/value/quote/offsets) across
+    different tasks can only arise from copying or replaying another
+    miner's response — which ``ScoreBook`` penalizes. Independent honest
+    miners never collide because their perturbed documents (numbers,
+    sections order, quotes) differ.
+    """
     payload = {
-        "task_id": response.task_id,
         "claims": [
             {
                 "f": c.field_name,

@@ -22,6 +22,8 @@ MINER_SPECS = [
     {"id": "miner-weak", "uid": 2, "port": 18092, "policy": "weak"},
     {"id": "miner-hallucinator", "uid": 3, "port": 18093, "policy": "hallucinator"},
     {"id": "miner-lazy", "uid": 4, "port": 18094, "policy": "lazy"},
+    {"id": "miner-offset", "uid": 5, "port": 18095, "policy": "offset_gamer"},
+    {"id": "miner-partial", "uid": 6, "port": 18096, "policy": "partial_gamer"},
 ]
 
 
